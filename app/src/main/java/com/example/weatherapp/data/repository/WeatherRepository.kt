@@ -23,4 +23,26 @@ class WeatherRepository {
             apiKey = apiKey
         ).list
     }
+    suspend fun getWeatherByLocation(
+        lat: Double,
+        lon: Double
+    ): WeatherResponse {
+        return api.getCurrentWeatherByLocation(
+            lat = lat,
+            lon = lon,
+            apiKey = apiKey
+        )
+    }
+    suspend fun getForecastByLocation(
+        lat: Double,
+        lon: Double
+    ): List<ForecastItem> {
+        return api.getForecastByLocation(
+            lat = lat,
+            lon = lon,
+            apiKey = apiKey
+        ).list
+    }
+
+
 }
